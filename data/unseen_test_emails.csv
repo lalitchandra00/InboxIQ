@@ -1,0 +1,252 @@
+
+id,subject,body,category
+2001,"Revised examination seating plan","The university has changed the seating arrangement for the upcoming mathematics examination. Please check your assigned room before Friday.",Education
+2002,"Project submission portal reopened","Students who missed the database project deadline can upload their files until 8 PM tomorrow. Late submissions will be marked accordingly.",Education
+2003,"Guest lecture on cloud computing","The computer science department is hosting an industry guest lecture on cloud architecture next Wednesday. Registration is available through the student portal.",Education
+2004,"Your library account has expired","Your university library membership requires renewal. Visit the circulation desk with your student identification card to continue borrowing books.",Education
+2005,"Internal assessment marks published","The marks for the second internal assessment are now available on the academic portal. Contact your subject coordinator if you notice an error.",Education
+2006,"Change in practical laboratory schedule","The Python programming practical originally scheduled for Thursday has been moved to Saturday morning. Please inform your project partners.",Education
+2007,"New reference material for statistics","Additional notes covering probability distributions and hypothesis testing have been uploaded to the course resource section.",Education
+2008,"Attendance shortage notification","Your attendance in operating systems is currently below the required percentage. Please meet the department office to discuss your eligibility.",Education
+2009,"Workshop registration confirmation","Your registration for the campus workshop on data visualization has been received. The session begins at 10 AM in Seminar Hall B.",Education
+2010,"Elective preference submission","Final-year students must submit their preferred elective subjects before the academic portal closes on Monday evening.",Education
+2011,"Semester fee receipt available","The payment receipt for your current semester tuition has been generated. Download it from the student finance section for your records.",Education
+2012,"Assignment evaluation feedback","Your software engineering assignment has been evaluated. The instructor has added comments explaining the areas that need improvement.",Education
+2013,"Holiday declared by the institute","The college will remain closed on Monday due to a scheduled institutional holiday. Regular classes will resume on Tuesday.",Education
+2014,"Research paper presentation slots","Students participating in the undergraduate research event should select their presentation slots using the shared academic schedule.",Education
+2015,"Updated course syllabus","The department has published a revised syllabus for computer networks. Please review the updated unit distribution before preparing for examinations.",Education
+2016,"Online class joining instructions","Tomorrow's lecture will take place through the institute's virtual classroom. The meeting link is available on the course dashboard.",Education
+2017,"Scholarship document verification","Your scholarship application requires an updated income certificate and previous semester marksheet. Submit the documents to the scholarship office.",Education
+2018,"Extra tutorial session announced","An additional tutorial on recursion and dynamic programming will be conducted this Friday for interested students.",Education
+2019,"University examination form reminder","Students must complete the examination form and verify their subject selections before the university submission deadline.",Education
+2020,"New books added to digital library","The digital library has added several textbooks covering artificial intelligence, database systems, and software development.",Education
+2021,"Faculty meeting with project groups","Each final-year project group must attend a progress review with their assigned faculty mentor this Thursday.",Education
+2022,"Industrial visit permission form","Students interested in visiting the technology park should submit the signed permission form to the class representative.",Education
+2023,"Your course completion certificate","Your certificate for completing the introductory course in business analytics is now available for download.",Education
+2024,"Classroom changed for today's lecture","The machine learning lecture will now be held in Lab 204 instead of Room 18 because of maintenance work.",Education
+2025,"Practical examination instructions","Bring your college identity card and laboratory record for the upcoming programming practical. Mobile phones are not permitted.",Education
+2026,"Department newsletter contribution","The department is inviting students to submit articles about academic projects, competitions, and research activities for its monthly newsletter.",Education
+2027,"Midterm timetable correction","A correction has been made to the midterm timetable. The computer organization examination will begin at 2 PM rather than 1 PM.",Education
+2028,"Group assignment team allocation","Your assigned team for the environmental studies project has been published. Contact your group members to divide the research work.",Education
+2029,"New language course available","The language centre is offering an introductory Japanese course for students during the winter semester. Seats are limited.",Education
+2030,"Internship credit policy clarification","The academic office has shared updated guidelines explaining how approved internships can count toward elective academic credits.",Education
+2031,"Your admission application is incomplete","The admissions department has not received your migration certificate. Upload the missing document to continue processing your application.",Education
+2032,"Computer lab maintenance notice","The central computer laboratory will be unavailable tomorrow morning while network equipment is being replaced.",Education
+2033,"Faculty office hours updated","Professor Mehra will now hold consultation hours on Wednesday afternoons. Students can reserve a discussion slot through the department portal.",Education
+2034,"Online quiz available until midnight","The digital electronics quiz is open on the learning platform. Submit your answers before the deadline to receive an automatic score.",Education
+2035,"Convocation registration announcement","Graduating students can now register for the annual convocation ceremony and provide their preferred name for the certificate.",Education
+2036,"Academic calendar for next semester","The registrar has released the provisional academic calendar, including teaching weeks, examination periods, and vacation dates.",Education
+2037,"Plagiarism report needs clarification","Your submitted research assignment has been flagged for a similarity review. Please contact your supervisor to discuss the report.",Education
+2038,"New student orientation programme","First-year students are invited to attend the orientation programme covering campus facilities, academic rules, and student support services.",Education
+2039,"Mathematics doubt-clearing session","A doubt-clearing session on differential equations will take place in the mathematics department after regular classes.",Education
+2040,"Final project synopsis approval","Your project synopsis has been reviewed by the department. Please incorporate the suggested changes before requesting final approval.",Education
+2041,"Sports quota application documents","Applicants seeking admission under the sports quota must provide verified certificates and details of their competition achievements.",Education
+2042,"Digital attendance system introduced","The institute will begin using a digital attendance system from next month. Students should verify their registered mobile numbers.",Education
+2043,"New database assignment released","The database management course now includes a practical assignment on normalization and SQL joins. Submission instructions are attached to the course page.",Education
+2044,"Academic counselling appointment","Your academic counselling appointment has been scheduled for Tuesday at 11 AM. Bring your latest progress report.",Education
+2045,"Semester results under review","The examination board is reviewing a technical issue affecting some semester result entries. Updated results will be published after verification.",Education
+2046,"Intercollege coding competition","The computer science society is inviting teams to participate in an intercollege programming contest. Preliminary registration closes this weekend.",Education
+2047,"Laboratory record submission deadline","All students must submit their completed electronics laboratory records to the instructor before the practical examination.",Education
+2048,"New module added to learning portal","A new module covering software testing techniques has been added to your software engineering course.",Education
+2049,"Department seminar attendance certificate","Certificates for attending the recent seminar on ethical artificial intelligence are ready. Collect yours from the department office.",Education
+2050,"Course feedback form requested","Please complete the end-of-semester feedback form for your instructors and courses. Your responses will help improve academic delivery.",Education
+2051,"Application received for data analyst role","Thank you for applying for the Junior Data Analyst position at Northstar Analytics. Our recruitment team will review your application and contact shortlisted candidates.",Job/Internship
+2052,"Technical interview scheduled","Your technical interview for the Python Developer opening is scheduled for Tuesday at 11 AM. Please join using the meeting link provided.",Job/Internship
+2053,"Internship opening in machine learning","Our research team is looking for a machine learning intern with basic Python and statistics knowledge. Applications close on December 5.",Job/Internship
+2054,"Resume shortlisted for further review","Your profile has been shortlisted for the next stage of our campus recruitment process. Further instructions will be shared shortly.",Job/Internship
+2055,"Complete the online coding assessment","You have been invited to complete a programming assessment for the Graduate Software Engineer position. The assessment link remains active for 48 hours.",Job/Internship
+2056,"Recruiter requests updated portfolio","Please share your latest project portfolio and GitHub profile so our hiring manager can evaluate your development experience.",Job/Internship
+2057,"Campus placement orientation","Registered candidates should attend the placement orientation session to understand the recruitment process and eligibility requirements.",Job/Internship
+2058,"Your internship application was unsuccessful","We appreciate your interest in the research internship. After reviewing all applications, we have decided to proceed with other candidates.",Job/Internship
+2059,"Offer letter for software trainee position","We are pleased to offer you the position of Software Engineering Trainee. Please review the attached employment terms and joining details.",Job/Internship
+2060,"Interview feedback discussion","The hiring panel would like to arrange a short discussion regarding your recent interview for the business intelligence role.",Job/Internship
+2061,"Hiring drive for fresh graduates","Our company is conducting a recruitment drive for fresh graduates interested in application development and quality assurance.",Job/Internship
+2062,"Internship joining date confirmation","Please confirm whether you can join the analytics internship programme on January 8. Your reporting instructions will follow.",Job/Internship
+2063,"Walk-in interview for support engineer","Candidates with networking fundamentals are invited to attend a walk-in interview for our technical support team this Saturday.",Job/Internship
+2064,"Assessment result for trainee programme","Your assessment for the graduate trainee programme has been reviewed. The recruitment team will share the next-stage decision by email.",Job/Internship
+2065,"Referral for a backend developer opening","A colleague has referred your profile for our backend developer vacancy. Please confirm your interest before we schedule a discussion.",Job/Internship
+2066,"Part-time research assistant vacancy","The university innovation centre is hiring a part-time research assistant to help with data collection and literature reviews.",Job/Internship
+2067,"Complete your candidate profile","Your candidate profile is missing details about your educational qualifications and technical skills. Update it before the recruiter review.",Job/Internship
+2068,"HR round invitation","You have successfully cleared the technical discussion. We would like to invite you to the next stage, an HR interview.",Job/Internship
+2069,"Internship stipend and work details","The product analytics internship offers a monthly stipend and a hybrid working arrangement. Review the role description before applying.",Job/Internship
+2070,"Job application deadline extended","The deadline for the Associate Data Engineer vacancy has been extended until Friday. Existing applicants do not need to apply again.",Job/Internship
+2071,"Recruitment webinar registration","Join our online career session to learn about open graduate positions, interview preparation, and our engineering teams.",Job/Internship
+2072,"Your coding test submission was received","We have successfully received your coding assessment submission for the frontend developer role. Evaluation is now in progress.",Job/Internship
+2073,"Request for academic transcripts","Please provide your latest semester marksheets and degree details to complete the background review for your internship application.",Job/Internship
+2074,"Remote content writing internship","Our editorial team is accepting applications for a remote content writing internship. Applicants should share two writing samples.",Job/Internship
+2075,"Confirmation of interview availability","Could you confirm your availability for an interview on Thursday or Friday? We will schedule a suitable time after receiving your response.",Job/Internship
+2076,"Graduate programme application window","Applications are now open for our two-year graduate development programme in technology and operations.",Job/Internship
+2077,"Your profile matches a new vacancy","Based on your listed programming skills, we found a junior Java developer position that may be relevant to your experience.",Job/Internship
+2078,"Internship project evaluation meeting","Your internship supervisor has scheduled a project review to discuss your deliverables, progress, and final evaluation.",Job/Internship
+2079,"Selection process temporarily paused","Recruitment for the cloud support associate role has been paused while the team reviews its hiring requirements.",Job/Internship
+2080,"Job description updated","The responsibilities for the business analyst vacancy have been revised. Please review the updated requirements before completing your application.",Job/Internship
+2081,"Request to attend second technical round","The engineering panel would like to invite you for a second technical interview focused on databases and problem solving.",Job/Internship
+2082,"Your internship certificate is ready","Your internship completion certificate has been issued. You can download the document from the candidate portal.",Job/Internship
+2083,"Recruiter follow-up regarding notice period","Please share your expected availability and any joining constraints so that we can plan the next stage of the hiring process.",Job/Internship
+2084,"New vacancy for UI design intern","The design team is seeking a UI design intern familiar with Figma, wireframing, and basic usability principles.",Job/Internship
+2085,"Placement drive eligibility list","The placement cell has published the list of students eligible for the upcoming recruitment drive. Verify your details before registration.",Job/Internship
+2086,"Your application needs additional information","Please clarify your experience with SQL and dashboard development to help us assess your suitability for the reporting analyst position.",Job/Internship
+2087,"Hiring manager requests a project walkthrough","We would like you to demonstrate one of your recent software projects during the next interview round.",Job/Internship
+2088,"Part-time campus ambassador opportunity","Applications are open for students interested in representing our learning platform at their colleges.",Job/Internship
+2089,"Confirmation of internship extension","Your current internship has been extended by four weeks. Please coordinate with your reporting manager regarding the revised schedule.",Job/Internship
+2090,"Graduate trainee document verification","Bring your original academic certificates and a valid identity document for verification during the scheduled recruitment visit.",Job/Internship
+2091,"Your application moved to final review","The recruitment team has completed the initial screening and moved your application for the final hiring review.",Job/Internship
+2092,"New opening in cybersecurity operations","We are recruiting an entry-level security operations analyst to assist with incident monitoring and security reporting.",Job/Internship
+2093,"Request for salary expectation","Please provide your expected annual compensation for the junior software developer position so we can proceed with the offer discussion.",Job/Internship
+2094,"Interview rescheduled due to panel availability","Your interview has been moved to Wednesday afternoon because one of the technical panel members is unavailable.",Job/Internship
+2095,"Application withdrawn confirmation","Your request to withdraw from the product engineering recruitment process has been recorded.",Job/Internship
+2096,"Internship application portal closing soon","The application portal for our winter internship programme will close in three days. Complete your profile to be considered.",Job/Internship
+2097,"Feedback requested after career fair","Thank you for visiting our recruitment booth. Let us know which technical roles you would like to explore further.",Job/Internship
+2098,"Employment background check initiated","We have started verifying the employment and education details submitted during your recruitment process.",Job/Internship
+2099,"New opening for junior database administrator","Our infrastructure team is looking for a junior database administrator familiar with SQL queries, backups, and database monitoring.",Job/Internship
+2100,"Final interview confirmation","Your final discussion for the associate consultant role is confirmed for Monday morning. Please keep your identification document available.",Job/Internship
+2101,"Dinner plans for Saturday evening","We are hosting a small dinner at our place this Saturday. It would be great if you and your family could join us.",Social
+2102,"Photos from the weekend trip","I uploaded the pictures from our mountain trip to the shared album. Take a look when you have some free time.",Social
+2103,"Birthday celebration invitation","You are invited to celebrate Riya's birthday at the community hall on Sunday evening. Please let us know if you can attend.",Social
+2104,"Checking in after a long time","It has been months since we last spoke. How have things been going with you? We should catch up soon.",Social
+2105,"Congratulations on your new home","Wishing you and your family happiness in your new home. We hope to visit once you have settled in.",Social
+2106,"Football match this weekend","Our group is arranging a friendly football match on Sunday morning. Let me know if you want to join the team.",Social
+2107,"Family reunion location confirmed","The family reunion will take place at the lakeside resort next month. We have reserved the outdoor dining area.",Social
+2108,"Thank you for hosting us","Thank you for arranging such a lovely evening yesterday. Everyone enjoyed the food and the conversations.",Social
+2109,"Movie night at my apartment","A few of us are planning to watch a movie together on Friday. Bring your favourite snacks if you are coming.",Social
+2110,"Wedding invitation from the Sharma family","We are delighted to invite you to the wedding ceremony of our daughter. The celebration will take place on December 14.",Social
+2111,"Group photograph from college reunion","I found the photograph from our college farewell. Sharing it here brought back some excellent memories.",Social
+2112,"Picnic arrangements for Sunday","The picnic is planned for Sunday at the botanical garden. Please bring a water bottle and something to share.",Social
+2113,"Apology for missing your celebration","I am sorry I could not attend your graduation party. Congratulations on completing this important milestone.",Social
+2114,"Dinner reservation with friends","I have booked a table for six at our usual restaurant for Friday night. Please confirm the final headcount.",Social
+2115,"Community festival volunteer group","Our neighbourhood is organizing a cultural festival next month. We are looking for volunteers to help with decorations and activities.",Social
+2116,"Invitation to a housewarming ceremony","Please join us for the housewarming ceremony at our new apartment next Sunday. Lunch will be served after the prayer.",Social
+2117,"Let's plan a short road trip","We should plan a two-day road trip during the upcoming holiday. Share your preferred destination when you get a chance.",Social
+2118,"Your book club meeting is tomorrow","This month's book club discussion will happen at my home at 5 PM. We will be discussing the final chapters.",Social
+2119,"Thank you for the birthday wishes","Your thoughtful message made my birthday even more special. Thank you for remembering and making time to write.",Social
+2120,"Invitation to a farewell gathering","We are organizing a farewell evening for our friend before they move abroad. Please join us for dinner and memories.",Social
+2121,"New baby announcement","We are happy to share that our family welcomed a baby girl yesterday. Both mother and child are doing well.",Social
+2122,"Weekend badminton session","A few neighbours are meeting at the sports centre on Saturday for badminton. There are spare courts available.",Social
+2123,"Dinner menu for the family gathering","I have shortlisted a few dishes for Sunday's family dinner. Let me know if anyone has food preferences.",Social
+2124,"Missed our usual coffee catch-up","We have not had our regular coffee meeting in weeks. Are you free sometime this weekend?",Social
+2125,"Invitation to cultural dance evening","The local cultural association is hosting a dance and music evening on Friday. We have a few extra guest passes.",Social
+2126,"Holiday greetings from our family","Wishing you and your loved ones a peaceful holiday season filled with good health and happy moments.",Social
+2127,"A small surprise for your anniversary","We have arranged a surprise dinner to celebrate your anniversary. Keep Saturday evening free and arrive by 7 PM.",Social
+2128,"Shared recipe from yesterday's lunch","Everyone asked for the recipe of the vegetable pulao served yesterday. I have attached the ingredient list.",Social
+2129,"Neighbourhood cycling group","Our morning cycling group is expanding its Sunday route. New participants are welcome to join us at the park entrance.",Social
+2130,"Thanks for helping me move","I really appreciate your help shifting the furniture yesterday. The move would have taken much longer without you.",Social
+2131,"College friends planning a reunion","We are trying to organize a reunion for our old classmates next month. Please share your preferred dates.",Social
+2132,"Invitation to a charity fundraiser","Our community group is holding a charity dinner to support local children. We would be happy to see you there.",Social
+2133,"Sunday brunch at the rooftop cafe","Would you like to join us for brunch on Sunday? We found a quiet rooftop place with a good breakfast menu.",Social
+2134,"Your parcel of homemade sweets","I sent a box of homemade sweets with your cousin. Hope you enjoy them and share some with everyone at home.",Social
+2135,"Board game evening planned","We are arranging a board game night this Thursday. Bring a game you enjoy and invite anyone who would like to participate.",Social
+2136,"Photos from the school function","The photographs from yesterday's school performance are ready. I have shared the album with all the parents.",Social
+2137,"Invitation to attend a music recital","My younger brother is performing at the annual music recital next weekend. We would love to have you in the audience.",Social
+2138,"Family lunch moved to Sunday","We have shifted the family lunch from Saturday to Sunday because several relatives are travelling.",Social
+2139,"Thank you for the thoughtful gift","I received your gift this morning. It was very thoughtful of you, and I will definitely put it to good use.",Social
+2140,"Planning a surprise birthday video","We are collecting short video messages for a friend's birthday. Please record a greeting and send it by Thursday.",Social
+2141,"Community garden planting day","Residents are meeting on Saturday to plant seasonal flowers in the shared garden. Gloves and basic tools will be provided.",Social
+2142,"Your invitation to the engagement ceremony","Our engagement ceremony will be held on December 9. Please join us with your family for the celebration.",Social
+2143,"Coffee after the morning walk","A few of us are stopping for coffee after tomorrow's walk. You are welcome to join if you are free.",Social
+2144,"Dinner with cousins during the holidays","We are planning a get-together with all the cousins during the winter break. Please suggest a suitable evening.",Social
+2145,"Congratulations on your achievement","I heard about your recent achievement and wanted to congratulate you. You have worked hard for this moment.",Social
+2146,"Invitation to a photography walk","The photography club is organizing a sunrise walk through the old market area this Sunday. All skill levels are welcome.",Social
+2147,"Weekend barbecue at the farmhouse","We are planning a casual barbecue at the farmhouse this weekend. Let us know how many people will be joining.",Social
+2148,"A memory from our last vacation","I came across an old postcard from our vacation together. It reminded me how much fun that trip was.",Social
+2149,"Get-well wishes from the group","Everyone in the group is thinking of you and hopes you recover quickly. We look forward to seeing you again soon.",Social
+2150,"Invitation to the annual neighbourhood meet","The residents association is hosting its annual social evening next Saturday. Join us for refreshments and conversation.",Social
+2151,"Temporary login code for your account","Use verification code 731842 to complete your sign-in. This code expires in five minutes and should not be shared.",Authentication
+2152,"New sign-in detected from another device","A sign-in to your account was detected from a device that has not been used before. Review the activity if this was not you.",Authentication
+2153,"Password change request received","We received a request to change your account password. Follow the secure recovery process if you initiated this request.",Authentication
+2154,"Confirm your email address","Please verify your email address by selecting the confirmation link below. This step is required to activate your account.",Authentication
+2155,"Two-step verification enabled","Two-step verification has been successfully enabled on your profile. Future sign-ins will require an additional verification step.",Authentication
+2156,"Your account recovery code","Your recovery code is 4821-7390. Keep it in a safe place and use it only when you cannot access your normal verification method.",Authentication
+2157,"Unsuccessful password attempt","We noticed several unsuccessful password attempts on your profile. Your account remains protected, but you may want to review recent activity.",Authentication
+2158,"New device linked to your profile","A new mobile device has been registered for account access. If you do not recognize this device, secure your account immediately.",Authentication
+2159,"Identity verification required","To continue using your account, complete the identity verification process through the official account security page.",Authentication
+2160,"Your sign-in session has expired","Your current session has expired due to inactivity. Sign in again to continue using the service.",Authentication
+2161,"Security code for account confirmation","Enter the one-time code 905614 on the verification screen to confirm that you control this account.",Authentication
+2162,"Password reset link requested","A password reset link was requested for your profile. If you did not request it, no action is needed.",Authentication
+2163,"Backup email address updated","The recovery email address associated with your account has been changed successfully.",Authentication
+2164,"Account locked after repeated attempts","Access to your account has been temporarily restricted following multiple incorrect password entries. Complete the recovery steps to unlock it.",Authentication
+2165,"Approve this login request","A login attempt is waiting for your approval. Open the authentication app and confirm whether you initiated the sign-in.",Authentication
+2166,"Your verification number has arrived","Your requested verification number is 318729. It is valid for a single use and will expire shortly.",Authentication
+2167,"Security settings were modified","Your account security preferences were updated. Review the changes in your profile if you did not make them.",Authentication
+2168,"New recovery phone number added","A phone number was added as a recovery option for your account. Contact support if this change was unauthorized.",Authentication
+2169,"Confirm account ownership to continue","We need to confirm that you own this profile before allowing access to the requested account settings.",Authentication
+2170,"Unrecognized browser access alert","Your account was accessed through a browser that has not previously been associated with your profile.",Authentication
+2171,"Authenticator application registration","Your account has been connected to an authenticator application. Save your backup codes before leaving the security page.",Authentication
+2172,"One-time password for transaction approval","Enter OTP 662190 to authorize the requested account operation. Do not disclose this code to anyone.",Authentication
+2173,"Recovery request is being processed","Your account recovery request has been received. We will notify you after the security review is complete.",Authentication
+2174,"Password updated successfully","Your account password was changed successfully. If you did not perform this action, begin account recovery immediately.",Authentication
+2175,"Verification required for a new session","Complete the additional verification step to continue accessing your account from this browser.",Authentication
+2176,"Your trusted device list has changed","A device was removed from your trusted device list. Review your account settings to confirm the change.",Authentication
+2177,"Security notification preferences updated","Your account notification preferences have been saved. You can review them in the security settings section.",Authentication
+2178,"Email verification code for registration","Enter code 184205 to verify your email address during registration. The code is valid for ten minutes.",Authentication
+2179,"Account access restored","Your account access has been restored after successful verification. You can now sign in using your registered credentials.",Authentication
+2180,"Suspicious activity review completed","The security review of your recent sign-in activity is complete. No further action is required at this time.",Authentication
+2181,"Your PIN was changed","The security PIN associated with your profile was updated. Contact the account provider if you did not request this change.",Authentication
+2182,"Confirm your mobile number","Enter the verification code sent to your registered mobile number to complete phone number confirmation.",Authentication
+2183,"Login attempt blocked","An attempted sign-in was blocked because it did not pass the account security checks.",Authentication
+2184,"New password required after security update","Please create a new password before accessing your profile because your current credentials require renewal.",Authentication
+2185,"Your account has been signed out remotely","A remote sign-out request has ended active sessions on your account. Sign in again to continue.",Authentication
+2186,"Backup codes generated successfully","A new set of backup authentication codes has been generated. Previously issued backup codes are no longer valid.",Authentication
+2187,"Access request from a new location","A sign-in attempt was recorded from a location different from your usual activity. Confirm whether the attempt was yours.",Authentication
+2188,"Verification link expires tonight","The account verification link sent earlier will expire at midnight. Complete the confirmation process before then.",Authentication
+2189,"Your security question was updated","The security question used for account recovery has been changed successfully.",Authentication
+2190,"Additional authentication step required","Your account requires an extra identity check before allowing access to sensitive profile information.",Authentication
+2191,"Sign-in confirmation from mobile app","Approve the pending sign-in notification in your mobile application to finish accessing your account.",Authentication
+2192,"Account recovery email dispatched","We have sent recovery instructions to the alternate email address registered on your account.",Authentication
+2193,"Your registered device was removed","The device previously used for account verification has been removed from your profile.",Authentication
+2194,"Incorrect verification code entered","The verification code entered does not match our records. Request a new code and try again.",Authentication
+2195,"Two-factor authentication temporarily disabled","Two-factor authentication was disabled following your account settings request. Consider enabling it again to improve account security.",Authentication
+2196,"Confirm a change to account credentials","A request to update your account credentials is awaiting confirmation. Complete the verification process to proceed.",Authentication
+2197,"New login from a desktop computer","Your profile was accessed from a desktop computer at 9:42 AM. Check your recent activity if you do not recognize the session.",Authentication
+2198,"Account verification completed","Your identity verification was successful. The requested account features are now available.",Authentication
+2199,"Security alert for repeated login failures","Multiple login failures were recorded within a short period. Your account may require a password reset before further access.",Authentication
+2200,"One-time verification code for account access","Your access code is 540176. Enter it on the sign-in page to finish authentication.",Authentication
+2201,"Your electricity bill is ready","The monthly electricity statement for your household is available. The payment deadline is December 12.",Others
+2202,"Order shipped from Urban Home Store","Your kitchen storage order has been dispatched. Use the tracking reference on the shopping website to follow its delivery.",Others
+2203,"Train ticket booking confirmed","Your reservation for the Delhi to Jaipur journey has been confirmed. The itinerary and coach details are attached.",Others
+2204,"Monthly bank statement generated","Your account statement for October is ready to view. Download the document from your banking portal.",Others
+2205,"Water supply maintenance announcement","Water supply in your residential area will be interrupted on Wednesday morning due to scheduled pipeline maintenance.",Others
+2206,"Your streaming subscription renewal","Your monthly entertainment subscription has been renewed successfully. The next billing date is December 21.",Others
+2207,"Grocery delivery arriving today","Your grocery order is out for delivery. The delivery partner will contact you when they reach your address.",Others
+2208,"Travel insurance policy document","Your travel insurance policy has been issued. Review the coverage details and emergency contact information in the attached document.",Others
+2209,"Limited-time seasonal store promotion","Explore the winter collection and receive discounts on selected home and lifestyle products until Sunday.",Others
+2210,"Internet service maintenance window","Our network team will perform maintenance between 1 AM and 3 AM tonight. Internet connectivity may be temporarily affected.",Others
+2211,"Refund processed for cancelled order","The refund for your cancelled purchase has been initiated. The amount should appear in your original payment method within several business days.",Others
+2212,"Restaurant table reservation confirmed","Your table for four people is reserved for Saturday at 8 PM. Please contact the restaurant if you need to change the booking.",Others
+2213,"Insurance premium payment reminder","Your annual vehicle insurance premium is due next week. Review the renewal notice to avoid a break in coverage.",Others
+2214,"Flight departure time revised","The departure time of your domestic flight has changed to 6:40 PM. Check the airline application for updated travel information.",Others
+2215,"Water bill payment receipt","We have received your payment for the latest water utility bill. Your digital receipt is attached for reference.",Others
+2216,"New recipe collection from the kitchen","This month's newsletter includes quick breakfast recipes, seasonal ingredients, and meal preparation suggestions.",Others
+2217,"Package delivery could not be completed","Our delivery partner was unable to reach your address today. A second delivery attempt will be arranged tomorrow.",Others
+2218,"Credit card annual fee notice","The annual membership fee for your credit card will be charged in the next billing cycle. Refer to your card terms for details.",Others
+2219,"Cinema tickets booked successfully","Your tickets for the 7:30 PM screening have been confirmed. Please present the booking code at the entrance.",Others
+2220,"Car service appointment reminder","Your vehicle maintenance appointment is scheduled for Monday at 9 AM. Bring the service booklet when visiting the workshop.",Others
+2221,"Monthly mobile recharge completed","Your prepaid mobile recharge was successful. The plan benefits are now active on your number.",Others
+2222,"New apartment rental listing","A two-bedroom apartment has become available in the residential complex you recently viewed. Contact the property agent for a visit.",Others
+2223,"Tax invoice for online purchase","The tax invoice for your recent electronics purchase is attached. Keep it for warranty and accounting records.",Others
+2224,"Annual donation receipt","Thank you for supporting our community food programme. Your donation receipt for the current financial year is attached.",Others
+2225,"Hotel booking confirmation","Your hotel reservation for the weekend has been confirmed. Check-in begins at 2 PM and breakfast is included.",Others
+2226,"Gas cylinder delivery scheduled","Your household gas cylinder refill has been booked. Delivery is expected within the next two working days.",Others
+2227,"New product catalogue available","Our latest furniture catalogue includes office desks, storage units, and seating options for compact spaces.",Others
+2228,"Payment received for broadband service","Your broadband bill has been paid successfully. The receipt number is included in the attached transaction summary.",Others
+2229,"Weather advisory for heavy rainfall","The local weather department has issued a heavy rainfall advisory for your district. Avoid unnecessary travel during the evening.",Others
+2230,"Library membership fee payment","The annual membership fee for your neighbourhood public library has been received. Your membership remains active.",Others
+2231,"Your food delivery order is confirmed","The restaurant has accepted your order and started preparing the selected dishes. Estimated delivery time is 40 minutes.",Others
+2232,"Updated terms for online marketplace","We have revised our marketplace terms covering returns, seller policies, and dispute resolution. The changes take effect next month.",Others
+2233,"Electricity meter reading scheduled","A field representative will visit your property tomorrow to record the latest electricity meter reading.",Others
+2234,"Loyalty points statement","You earned reward points from your recent purchases. Check the rewards section to view your current balance and available offers.",Others
+2235,"Your courier is available for pickup","A parcel addressed to you is waiting at the local collection centre. Carry a valid identification document when collecting it.",Others
+2236,"Annual vehicle registration renewal","Your vehicle registration renewal is due soon. Review the required documents and complete the process before the expiry date.",Others
+2237,"Order return request accepted","Your request to return the damaged household appliance has been accepted. Pickup instructions will be shared separately.",Others
+2238,"New season of your favourite series","The latest season of the documentary series is now available on your streaming platform. Browse the episode list to start watching.",Others
+2239,"Restaurant menu updated","Our restaurant has introduced a new lunch menu with additional vegetarian dishes and seasonal beverages.",Others
+2240,"Monthly rent payment received","We confirm receipt of the apartment rent for November. Thank you for making the payment on time.",Others
+2241,"Public transport route diversion","Bus services on Route 42 will follow a temporary diversion tomorrow because of road repair work near the central market.",Others
+2242,"Your online purchase is ready for collection","The parcel has reached the collection point. Please collect it within five days using the order reference provided.",Others
+2243,"Pet vaccination appointment reminder","This is a reminder of your pet's vaccination appointment at the veterinary clinic on Thursday afternoon.",Others
+2244,"New home appliance warranty registered","The warranty for your recently purchased washing machine has been registered successfully. Keep the confirmation for future service requests.",Others
+2245,"Annual maintenance charge statement","The residential association has issued the annual maintenance statement for your apartment. Payment is due by the end of the month.",Others
+2246,"Seasonal fruit box delivery offer","Subscribe to receive a weekly box of fresh seasonal fruits from local farms. The offer includes free delivery for the first month.",Others
+2247,"Your toll payment summary","The toll service has generated a summary of recent highway deductions. Review the statement for your travel records.",Others
+2248,"Cancelled hotel reservation refund","Your hotel booking has been cancelled according to your request. Any eligible refund will be processed under the property's cancellation policy.",Others
+2249,"Community waste collection schedule","The municipal waste collection timetable has changed for the upcoming holiday period. Check the revised collection days for your street.",Others
+2250,"Purchase receipt for office supplies","Thank you for purchasing printer paper, folders, and stationery from our store. Your itemized receipt is attached.",Others

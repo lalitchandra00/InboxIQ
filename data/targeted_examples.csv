@@ -1,0 +1,18 @@
+
+id,subject,body,category
+4001,"Semester tuition payment confirmation","Your university has confirmed receipt of the tuition payment for the current academic term.","Education"
+4002,"Academic fee transaction receipt","The payment for your enrolled semester has been processed successfully by the college finance department.","Education"
+4003,"Examination fee payment receipt","Your examination fee payment has been recorded in the university student account.","Education"
+4004,"Veterinary appointment confirmation","Your pet has an appointment scheduled at the animal clinic for a routine health check.","Others"
+4005,"Pet grooming service reminder","This is a reminder about your upcoming pet grooming appointment at the local service center.","Others"
+4006,"Animal clinic vaccination schedule","The veterinary clinic has scheduled your pet's annual vaccination visit.","Others"
+4007,"Fresh produce subscription offer","Subscribe to receive a weekly selection of fresh vegetables delivered directly to your home.","Others"
+4008,"Organic fruit delivery promotion","Our farm delivery service is offering a monthly subscription for seasonal fruit boxes.","Others"
+4009,"Weekly grocery box subscription","Choose a weekly grocery box subscription and receive fresh products at your doorstep.","Others"
+4010,"Semester hostel fee receipt","Your university hostel accommodation fee payment has been confirmed.","Education"
+4011,"University library fine receipt","The outstanding library fine has been paid and the transaction receipt is available in your student account.","Education"
+4012,"Dental clinic appointment reminder","Your dental checkup appointment is scheduled for Thursday afternoon at the clinic.","Others"
+4013,"Monthly meal box subscription","Your monthly meal box subscription includes scheduled home delivery of prepared meals.","Others"
+4014,"University laboratory fee payment","The laboratory usage fee for your enrolled academic course has been successfully paid.","Education"
+4015,"Pet medicine delivery confirmation","Your order for veterinary medicines has been processed and will be delivered to your address.","Others"
+
