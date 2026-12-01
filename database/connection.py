@@ -22,8 +22,6 @@ try:
 except Exception as error:
     print("Database connection failed:", error)
 
-
-
 from database.models import Base
 
 
