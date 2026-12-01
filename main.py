@@ -1,4 +1,4 @@
-
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -31,6 +31,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
 load_dotenv()
 
 session_secret = os.getenv("SESSION_SECRET")
@@ -42,7 +53,9 @@ app.add_middleware(
     SessionMiddleware,
     secret_key=session_secret,
     same_site="lax",
-    https_only=False
+    https_only=False,
+    session_cookie="inboxiq_session",
+    max_age=600
 )
 
 

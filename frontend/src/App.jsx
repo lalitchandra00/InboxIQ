@@ -1,6 +1,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  getEmails,
+  syncEmails,
+  deleteEmail
+} from "./api";
+import {
   Search, Plus, Inbox, Send, FileText, Archive, Trash2, Star,
   Settings, HelpCircle, Moon, Sun, Bell, ChevronDown, ChevronLeft,
   ChevronRight, MoreHorizontal, Paperclip, Reply, Forward, Sparkles,
@@ -101,10 +106,45 @@ const readStored = (key, fallback) => {
   }
 };
 
+
+function formatEmail(email) {
+  const sender = email.sender || "Unknown Sender";
+  const body = email.body || "";
+
+  const initials = sender
+    .split(/[ @.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join("");
+
+  return {
+    id: email.id,
+    sender: sender,
+    email: sender,
+    subject: email.subject || "(No subject)",
+    preview: body.replace(/\s+/g, " ").slice(0, 110),
+    body: body,
+    time: email.received_at
+      ? new Date(email.received_at).toLocaleString()
+      : "",
+    category: email.category || "Others",
+
+    // These fields aren't currently stored in your database.
+    unread: false,
+    starred: false,
+    color: "#64748b",
+    initials: initials || "?",
+    attachments: []
+  };
+}
+
 function App() {
-  const [emails, setEmails] = useState(() => readStored("inboxiq-emails", initialEmails));
+  const [emails, setEmails] = useState([]);
   const [drafts, setDrafts] = useState(() => readStored("inboxiq-drafts", []));
-  const [selectedEmail, setSelectedEmail] = useState(initialEmails[0]);
+  const [selectedEmail, setSelectedEmail] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
   const [activeCategory, setActiveCategory] = useState("All Mail");
   const [activeEmailTab, setActiveEmailTab] = useState("All");
@@ -131,6 +171,28 @@ function App() {
   const [composeSubject, setComposeSubject] = useState("");
   const [composeBody, setComposeBody] = useState("");
   const [composeError, setComposeError] = useState("");
+
+  useEffect(() => {
+    loadEmails();
+  }, []);
+
+  async function loadEmails() {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getEmails();
+      const formattedEmails = data.map(formatEmail);
+
+      setEmails(formattedEmails);
+      setSelectedEmail(formattedEmails[0] || null);
+    } catch (error) {
+      console.error(error);
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
     localStorage.setItem("inboxiq-emails", JSON.stringify(emails));
@@ -286,15 +348,22 @@ function App() {
     setNotice(message);
   };
 
-  const handleDelete = () => {
-    if (selectedIds.length) {
-      bulkUpdate({ trashed: true, archived: false }, `${selectedIds.length} email(s) moved to Trash.`);
-      return;
-    }
+  const handleDelete = async () => {
     if (!selectedEmail) return;
-    updateEmail(selectedEmail.id, { trashed: true, archived: false });
-    setSelectedEmail(null);
-    setNotice("Email moved to Trash.");
+
+    try {
+      await deleteEmail(selectedEmail.id);
+
+      const updatedEmails = emails.filter(
+        (email) => email.id !== selectedEmail.id
+      );
+
+      setEmails(updatedEmails);
+      setSelectedEmail(updatedEmails[0] || null);
+    } catch (error) {
+      console.error("Delete failed:", error);
+      setError(error.message);
+    }
   };
 
   const handleArchive = () => {
@@ -324,7 +393,15 @@ function App() {
     setNotice("Email permanently deleted from this browser.");
   };
 
-  const handleRefresh = () => setNotice("Your local inbox is up to date.");
+  const handleRefresh = async () => {
+    try {
+      await syncEmails();
+      await loadEmails();
+    } catch (error) {
+      console.error("Refresh failed:", error);
+      setError(error.message);
+    }
+  };
 
   const openCompose = (mode = "new", draft = null) => {
     setComposeMode(mode);
