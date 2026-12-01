@@ -1,7 +1,6 @@
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-
+from fastapi.middleware.cors import CORSMiddleware
 from src.predict import predict_email
 
 import os
@@ -183,11 +182,11 @@ def list_emails():
         ]
 
     except Exception as error:
+        print("GET EMAILS ERROR:", repr(error))
         raise HTTPException(
             status_code=500,
             detail="Could not retrieve emails."
         )
-
 
 # GET: Retrieve one email
 @app.get("/emails/{email_id}")
