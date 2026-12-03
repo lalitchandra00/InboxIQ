@@ -2,7 +2,6 @@
 import pandas as pd
 import re
 import pickle
-from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -16,8 +15,10 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
+from _paths import DATA_DIR, MODELS_DIR
+
 # Load dataset
-df = pd.read_csv("data/emails_dataset.csv")
+df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
 
 # Combine subject and body
 df["text"] = df["subject"].fillna("") + " " + df["body"].fillna("")
@@ -99,7 +100,6 @@ for name, accuracy in sorted(
 best_name = max(results, key=results.get)
 best_model = models[best_name]
 
-MODELS_DIR = Path("backend") / "models"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 with open(MODELS_DIR / "email_classifier.pkl", "wb") as file:

@@ -9,6 +9,8 @@ from sklearn.svm import LinearSVC
 
 from sklearn.metrics import accuracy_score, f1_score, classification_report
 
+from _paths import DATA_DIR
+
 
 def clean_text(text):
     text = str(text).lower()
@@ -19,8 +21,8 @@ def clean_text(text):
 
 
 # Load datasets
-train_df = pd.read_csv("C:\\Users\\DELL\\OneDrive\\Desktop\\Email_Classifier\\data\\emails_dataset (2).csv")
-test_df = pd.read_csv("C:\\Users\\DELL\\OneDrive\\Desktop\\Email_Classifier\\data\\unseen_test_emails.csv")
+train_df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
+test_df = pd.read_csv(DATA_DIR / "unseen_test_emails.csv")
 
 # Prepare text
 train_df["text"] = (

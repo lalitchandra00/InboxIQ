@@ -10,6 +10,8 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
+from _paths import DATA_DIR
+
 def clean_text(text):
     text = str(text).lower()
     text = re.sub(r"http\S+|www\S+", " ", text)
@@ -19,10 +21,10 @@ def clean_text(text):
 
 
 # Load training dataset
-train_df = pd.read_csv("C:\\Users\\DELL\\OneDrive\\Desktop\\Email_Classifier\\data\\emails_dataset (2).csv")
+train_df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
 
 # Load independent test dataset
-test_df = pd.read_csv("data/unseen_test_emails.csv")
+test_df = pd.read_csv(DATA_DIR / "unseen_test_emails.csv")
 
 # Prepare text
 train_df["text"] = (

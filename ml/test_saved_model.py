@@ -1,4 +1,6 @@
 
+import _paths  # noqa: F401
+
 from src.predict import predict_email
 
 emails = [

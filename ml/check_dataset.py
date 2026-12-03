@@ -1,8 +1,10 @@
 
 import pandas as pd
 
+from _paths import DATA_DIR
+
 # Load dataset
-df = pd.read_csv("C:\\Users\\DELL\\OneDrive\\Desktop\\Email_Classifier\\data\\emails_dataset.csv")
+df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
 
 # Check category distribution
 print("\nCATEGORY DISTRIBUTION")

@@ -5,9 +5,11 @@ from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 
+from _paths import DATA_DIR
+
 # Load datasets
-train_data = pd.read_csv("data/emails_dataset_final.csv")
-test_data = pd.read_csv("data/unseen_test_emails.csv")
+train_data = pd.read_csv(DATA_DIR / "emails_dataset_final.csv")
+test_data = pd.read_csv(DATA_DIR / "unseen_test_emails.csv")
 
 X_train = (
     train_data["subject"].fillna("") + " " +

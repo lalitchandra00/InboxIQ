@@ -9,9 +9,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.svm import LinearSVC
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
+from _paths import DATA_DIR
+
 # Load datasets
-train_data = pd.read_csv("data/emails_dataset_final.csv")
-test_data = pd.read_csv("data/unseen_test_emails.csv")
+train_data = pd.read_csv(DATA_DIR / "emails_dataset_final.csv")
+test_data = pd.read_csv(DATA_DIR / "unseen_test_emails.csv")
 
 # Combine subject and body
 X_train = (

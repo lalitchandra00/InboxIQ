@@ -10,8 +10,10 @@ from sklearn.svm import LinearSVC
 
 from sklearn.metrics import accuracy_score, classification_report
 
+from _paths import DATA_DIR
+
 # Load dataset
-df = pd.read_csv("data/emails_dataset.csv")
+df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
 
 # Combine subject and body
 df["text"] = df["subject"].fillna("") + " " + df["body"].fillna("")

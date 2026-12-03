@@ -4,7 +4,9 @@ import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
-df = pd.read_csv("C:\\Users\\DELL\\OneDrive\\Desktop\\Email_Classifier\\data\\emails_dataset (2).csv")
+from _paths import DATA_DIR
+
+df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
 
 def clean_text(text):
     text = text.lower()

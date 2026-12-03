@@ -186,10 +186,11 @@ InboxIQ/
 │   ├── pipeline.py    # Email processing pipeline
 │   └── requirements.txt # Python dependencies
 ├── data/              # Training and evaluation datasets
+├── docs/              # Setup guides and additional documentation
 ├── frontend/          # React/Vite web application
-├── *.py               # Model training and evaluation scripts
+├── ml/                # Model training, evaluation, and diagnostic scripts
 ├── README.md          # Project documentation
-└── setup.txt          # Detailed Windows setup guide
+└── .gitignore         # Repository ignore rules
 ```
 
 ## Troubleshooting
@@ -216,4 +217,4 @@ Never publish these files or share them publicly. If a key or token has been exp
 
 ## Model and evaluation
 
-The classifier uses TF-IDF features with a LinearSVC model. Training and evaluation scripts are in the project root, including `train_final_model.py`, `evaluate_model.py`, and `compare_models.py`. Evaluation data may be synthetic or diagnostic and should not be treated as a guarantee of real-world accuracy.
+The classifier uses TF-IDF features with a LinearSVC model. Training and evaluation scripts are in `ml/`, including `train_final_model.py`, `evaluate_model.py`, and `compare_models.py`. Run them from the project root, for example `python ml/train_final_model.py`. Evaluation data may be synthetic or diagnostic and should not be treated as a guarantee of real-world accuracy.

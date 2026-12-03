@@ -5,8 +5,10 @@ import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 
-train_df = pd.read_csv("data/emails_dataset.csv")
-test_df = pd.read_csv("data/unseen_test_emails.csv")
+from _paths import DATA_DIR
+
+train_df = pd.read_csv(DATA_DIR / "emails_dataset.csv")
+test_df = pd.read_csv(DATA_DIR / "unseen_test_emails.csv")
 
 
 def clean_text(text):
