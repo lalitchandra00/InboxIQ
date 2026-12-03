@@ -15,7 +15,9 @@ def save_email(
     subject,
     body,
     category,
-    received_at=None
+    received_at=None,
+    recipient=None,
+    direction="received"
 ):
     with Session(engine) as session:
 
@@ -24,6 +26,8 @@ def save_email(
             .values(
                 gmail_message_id=gmail_message_id,
                 sender=sender,
+                recipient=recipient,
+                direction=direction,
                 subject=subject,
                 body=body,
                 category=category,
@@ -60,6 +64,18 @@ def get_email(gmail_message_id):
         email = session.execute(statement).scalar_one_or_none()
 
         return email
+
+
+# READ: Get one email using its database ID
+def get_email_by_id(email_id):
+
+    with Session(engine) as session:
+
+        statement = select(Email).where(
+            Email.id == email_id
+        )
+
+        return session.execute(statement).scalar_one_or_none()
 
 
 # READ: Get all saved emails

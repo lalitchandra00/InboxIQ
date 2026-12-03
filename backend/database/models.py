@@ -29,6 +29,17 @@ class Email(Base):
         nullable=True
     )
 
+    recipient: Mapped[str] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
+    direction: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        server_default="received"
+    )
+
     subject: Mapped[str] = mapped_column(
         String(1000),
         nullable=True

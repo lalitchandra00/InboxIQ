@@ -1,9 +1,14 @@
 import pickle
 
-with open("models/email_classifier.pkl", "rb") as file:
+from pathlib import Path
+
+
+MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
+
+with open(MODELS_DIR / "email_classifier.pkl", "rb") as file:
     model = pickle.load(file)
 
-with open("models/tfidf_vectorizer.pkl", "rb") as file:
+with open(MODELS_DIR / "tfidf_vectorizer.pkl", "rb") as file:
     vectorizer = pickle.load(file)
 
 

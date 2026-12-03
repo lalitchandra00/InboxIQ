@@ -1,277 +1,219 @@
-# Email Classification API
+# InboxIQ
 
-A machine learning application that classifies emails into five categories using TF-IDF and a Linear Support Vector Classifier. The project also connects to Gmail through OAuth and stores fetched emails in PostgreSQL.
-
-## Live API
-
-- API: https://email-classifier-140m.onrender.com
-- Documentation: https://email-classifier-140m.onrender.com/docs
-- Health check: https://email-classifier-140m.onrender.com/health
-
-## Categories
-
-- Authentication
-- Education
-- Job/Internship
-- Others
-- Social
+InboxIQ is a full-stack email assistant. It connects to Gmail, classifies messages, stores them in PostgreSQL, and provides AI-assisted summaries, chat, and draft generation.
 
 ## Features
 
-- Predict an email category from its subject and body.
-- Authenticate with Google and fetch Gmail messages.
-- Parse plain text and HTML email bodies.
-- Classify Gmail messages and save them in PostgreSQL.
-- Prevent duplicate Gmail messages using the Gmail message ID.
-- List, update, and delete saved emails through the API.
-- Serve prediction and Gmail/database operations through FastAPI.
+- Connect a Gmail account with Google OAuth.
+- Fetch, parse, classify, and store email messages.
+- Predict one of five categories: Authentication, Education, Job/Internship, Others, and Social.
+- Browse and manage stored emails in the web interface.
+- Summarize selected emails and chat about your inbox.
+- Generate email drafts and send messages or save drafts through Gmail.
+- Use a React/Vite frontend with a FastAPI backend.
 
-## Technology
+## Requirements
 
-- Python
-- FastAPI
-- Uvicorn
-- Pandas
-- Scikit-learn
-- TF-IDF
-- LinearSVC
-- PostgreSQL
-- SQLAlchemy
-- Google Gmail API
-- Google OAuth 2.0 with PKCE
+- Windows with PowerShell (commands below use PowerShell syntax)
+- Python 3.12 or newer
+- Node.js and npm
+- PostgreSQL 15 or newer
+- Google OAuth credentials for Gmail features
+- A Gemini API key for AI assistant features
 
-## Project Structure
+The project bundle may include a Python virtual environment, frontend packages, and local configuration. Environments and installed packages may not work after moving the project to another computer; see [Recreate the local environments](#recreate-the-local-environments) if needed.
 
-```text
-Email_Classifier/
-├── data/
-│   ├── emails_dataset_final.csv
-│   ├── unseen_test_emails.csv
-│   └── other dataset and evaluation CSV files
-├── database/
-│   ├── connection.py
-│   ├── models.py
-│   └── repository.py
-├── gmail_integration/
-│   ├── auth.py
-│   ├── email_parser.py
-│   └── fetch_emails.py
-├── models/
-│   ├── email_classifier.pkl
-│   └── tfidf_vectorizer.pkl
-├── src/
-│   └── predict.py
-├── tests/
-├── main.py
-├── pipeline.py
-├── train_final_model.py
-├── requirements.txt
-├── TEAM_WORK_SUMMARY.md
-└── README.md
-```
+## Setup
 
-## Model
+### 1. Prepare the project folder
 
-The final model uses:
-
-- Subject and body combined as one text value
-- TF-IDF feature extraction
-- 1-word and 2-word word combinations
-- A maximum of 15,000 features
-- Sublinear TF scaling
-- A LinearSVC classifier
-
-The final model is trained with `data/emails_dataset_final.csv`. The trained model files are stored in `models/`.
-
-## Local Setup
-
-### 1. Clone the project
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Email_Classifier
-```
-
-### 2. Create a virtual environment
-
-macOS or Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Windows:
+Extract the project or clone the repository, then open PowerShell in the `backend` folder that contains `main.py`. The examples below use `D:\InboxIQ\backend`; substitute your actual project path as needed.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+Set-Location D:\InboxIQ\backend
 ```
 
-### 3. Install dependencies
+Run backend commands from this folder so the application can find its configuration and OAuth files.
 
-```bash
-pip install -r requirements.txt
-```
+### 2. Configure environment variables
 
-### 4. Create environment variables
+Create a `.env` file in the `backend` folder. Do not copy real credentials into this README or commit them to source control.
 
-Create a `.env` file in the project root:
-
-```env
-DATABASE_URL=postgresql://username:password@host:5432/database_name
+```dotenv
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/email_classifier_db
 SESSION_SECRET=replace_with_a_long_random_secret
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+FRONTEND_URL=http://localhost:5173
 ```
 
-The PostgreSQL URL must point to a database the application can access.
+If your database password contains reserved URL characters, URL-encode them in `DATABASE_URL` (for example, `@` as `%40` and `:` as `%3A`). Keep `.env`, `credentials.json`, and `token.json` private.
 
-### 5. Configure Gmail OAuth
+### 3. Create the PostgreSQL database
 
-Place a Google OAuth desktop client file in the project root as `credentials.json`.
+Create a database named `email_classifier_db` using PostgreSQL:
 
-The Gmail OAuth callback configured in this project is:
+```powershell
+psql -U postgres -c "CREATE DATABASE email_classifier_db;"
+```
+
+If `psql` is not on your `PATH`, run it using the PostgreSQL installation path, for example:
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -c "CREATE DATABASE email_classifier_db;"
+```
+
+Then create the application tables from the `backend` folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m database.connection
+```
+
+If the included Python environment is unavailable, recreate it first (see below). The database connection settings must match your local PostgreSQL installation.
+
+### 4. Configure Gmail OAuth
+
+Place your Google OAuth client credentials in `credentials.json` in the `backend` folder. In the Google Cloud OAuth client configuration, add this authorized redirect URI:
 
 ```text
 http://localhost:8000/auth/google/callback
 ```
 
-Make sure this exact callback URI is allowed in the Google OAuth client configuration.
+To connect your own Gmail account, start the app and use **Connect Gmail** in the frontend. If an existing `token.json` is present, it may authorize a different account. Stop the backend and remove that token before connecting your own account; do not delete `credentials.json`.
 
-`credentials.json`, `token.json`, and `.env` are ignored by Git. Never commit them or send their contents through normal chat.
+### 5. Start the backend
 
-## Run the API
+In the `backend` folder, activate the included environment and run the API:
 
-```bash
-uvicorn main:app --reload
+```powershell
+.\.venv\Scripts\Activate.ps1
+uvicorn main:app --reload --port 8000
 ```
 
-Open:
+If `uvicorn` is not found, run it through the environment's Python:
 
-- API root: http://127.0.0.1:8000
-- Interactive documentation: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/health
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+```
 
-## API Endpoints
+The backend should be available at:
 
-| Method | Endpoint | Description |
+- API: http://localhost:8000
+- Interactive API documentation: http://localhost:8000/docs
+- Health check: http://localhost:8000/health
+- Gmail connection status: http://localhost:8000/auth/status
+
+The health endpoint should return `{"status":"healthy"}`.
+
+### 6. Start the frontend
+
+Open a second PowerShell window:
+
+```powershell
+Set-Location D:\InboxIQ\frontend
+npm run dev
+```
+
+Open http://localhost:5173. If frontend packages are missing or fail to start, run `npm install` in the `frontend` folder, then retry `npm run dev`.
+
+### 7. Try the app
+
+1. Connect Gmail from the frontend.
+2. Refresh the inbox to load messages.
+3. Select a message and try its AI summary.
+4. Use the assistant to ask about your inbox or generate a draft.
+5. Review generated recipients, subject, and body before sending or saving a draft.
+
+For AI features, confirm that `GEMINI_API_KEY` is valid and that the configured model is available. Restart the backend after changing `.env`.
+
+## Recreate the local environments
+
+Use this if the included `.venv` or `node_modules` does not work on your computer.
+
+Close the app first. From the `backend` folder, remove only the existing Python environment and recreate it:
+
+```powershell
+Set-Location D:\InboxIQ\backend
+Remove-Item -Recurse -Force .venv
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Reinstall frontend packages:
+
+```powershell
+Set-Location D:\InboxIQ\frontend
+Remove-Item -Recurse -Force node_modules
+npm install
+```
+
+This replaces installed packages only; preserve your `.env`, OAuth credentials, and token files.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/` | Show API status and supported categories |
-| GET | `/health` | Check API health |
-| POST | `/predict` | Classify an email |
-| GET | `/auth/google` | Start Gmail OAuth login |
-| GET | `/auth/google/callback` | Complete Gmail OAuth login |
-| POST | `/emails/sync` | Fetch, classify, and save Gmail messages |
-| GET | `/emails` | List saved emails |
-| GET | `/emails/{email_id}` | Retrieve one saved email |
-| PATCH | `/emails/{email_id}` | Change an email category |
-| DELETE | `/emails/{email_id}` | Delete a saved email |
+| `GET` | `/` | API status and supported categories |
+| `GET` | `/health` | Health check |
+| `POST` | `/predict` | Classify an email |
+| `GET` | `/auth/status` | Check Gmail connection status |
+| `GET` | `/auth/google` | Start Google OAuth |
+| `GET` | `/auth/google/callback` | Handle the OAuth redirect |
+| `POST` | `/emails/sync` | Fetch and store Gmail messages |
+| `GET` | `/emails` | List stored emails |
+| `GET` | `/emails/{email_id}` | Get one stored email |
+| `PATCH` | `/emails/{email_id}` | Update an email category |
+| `DELETE` | `/emails/{email_id}` | Delete a stored email |
+| `POST` | `/emails/{email_id}/summary` | Summarize an email |
+| `POST` | `/assistant/chat` | Chat with the inbox assistant |
+| `POST` | `/assistant/draft` | Generate an email draft |
+| `POST` | `/emails/draft` | Save a Gmail draft |
+| `POST` | `/emails/send` | Send an email through Gmail |
 
-## Predict an Email
+## Project structure
 
-Request:
-
-```http
-POST /predict
-Content-Type: application/json
+```text
+InboxIQ/
+├── backend/           # FastAPI backend
+│   ├── database/      # PostgreSQL connection, models, and repository
+│   ├── gmail_integration/ # Gmail OAuth, fetching, parsing, and sending
+│   ├── models/        # Trained classification model files
+│   ├── src/           # Prediction and assistant logic
+│   ├── tests/         # Automated tests
+│   ├── main.py        # FastAPI application
+│   ├── pipeline.py    # Email processing pipeline
+│   └── requirements.txt # Python dependencies
+├── data/              # Training and evaluation datasets
+├── frontend/          # React/Vite web application
+├── *.py               # Model training and evaluation scripts
+├── README.md          # Project documentation
+└── setup.txt          # Detailed Windows setup guide
 ```
 
-```json
-{
-  "subject": "Python Developer Internship",
-  "body": "We are hiring Python developer interns. Submit your resume before the deadline."
-}
-```
+## Troubleshooting
 
-Response:
+- **Database connection fails:** Ensure PostgreSQL is running, the database exists, and the credentials in `DATABASE_URL` match. Check the URL-encoding of special characters.
+- **`uvicorn` or Python environment errors:** Recreate `.venv` using the instructions above.
+- **Vite or frontend package errors:** Run `npm install` from `frontend`, then `npm run dev`.
+- **Google `redirect_uri_mismatch`:** Add `http://localhost:8000/auth/google/callback` to the OAuth client.
+- **Google access blocked:** The OAuth consent screen may be in testing mode; add your account as a test user.
+- **Expired or insufficient Gmail token:** Stop the backend, remove `token.json`, restart, and reconnect with the required permissions.
+- **AI model or quota errors:** Check the Gemini key and model in `.env`, then restart the backend.
+- **Blank page after Gmail login:** Confirm both servers are running, open the app at `http://localhost:5173`, and hard-refresh the page.
+- **Port already in use:** Stop the other process using the port. If you change ports, update the frontend/backend URL configuration accordingly.
 
-```json
-{
-  "category": "Job/Internship"
-}
-```
+## Security
 
-The subject and body cannot both be empty.
+Treat the project bundle as sensitive if it contains credentials or tokens. In particular:
 
-## Gmail and Database Flow
+- `.env` can contain API keys, session secrets, and database credentials.
+- `credentials.json` contains Google OAuth client information.
+- `token.json` may contain a refresh token with access to a Gmail account.
 
-1. Visit `/auth/google` to start Google login.
-2. After login, the access and refresh credentials are saved in `token.json`.
-3. Call `/emails/sync` or run `pipeline.py`.
-4. The pipeline fetches Gmail messages.
-5. The parser extracts sender, subject, body, and received date.
-6. The classifier predicts a category.
-7. The email is saved in PostgreSQL.
-8. Duplicate Gmail message IDs are skipped.
+Never publish these files or share them publicly. If a key or token has been exposed, revoke or rotate it with its provider. Review the Gmail account shown at `/auth/status` before using the app.
 
-To run the pipeline directly:
+## Model and evaluation
 
-```bash
-python pipeline.py
-```
-
-The database model stores:
-
-- Gmail message ID
-- Sender
-- Subject
-- Body
-- Predicted or manually updated category
-- Received date
-- Created date
-
-## Train the Model
-
-To retrain the final model:
-
-```bash
-python train_final_model.py
-```
-
-This reloads `data/emails_dataset_final.csv`, trains TF-IDF and LinearSVC, and replaces:
-
-- `models/email_classifier.pkl`
-- `models/tfidf_vectorizer.pkl`
-
-Do not retrain unless the training dataset or training behavior has changed.
-
-## Evaluation and Tests
-
-Model evaluation scripts include:
-
-- `evaluate_model.py`
-- `evaluate_v2.py`
-- `group_evaluation.py`
-- `compare_models.py`
-- `inspect_errors.py`
-- `inspect_final_errors.py`
-
-The project tests Gmail parsing, model classification, and database operations in `tests/`.
-
-For a detailed explanation of work already completed, see [TEAM_WORK_SUMMARY.md](TEAM_WORK_SUMMARY.md).
-
-## Deployment
-
-The API is deployed on Render. The Render start command is:
-
-```bash
-uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-
-For deployment, configure:
-
-- `DATABASE_URL`
-- `SESSION_SECRET`
-
-Gmail OAuth and database credentials must be available through Render environment variables or secure deployment configuration. Do not upload `.env`, `credentials.json`, or `token.json` to the repository.
-
-## Dataset and Accuracy Note
-
-Several datasets are synthetic or diagnostic and may not represent real inboxes. Evaluation results should not be treated as guaranteed real-world accuracy.
-
-Before production use:
-
-- Test against a representative real email dataset.
-- Check category-specific precision and recall.
-- Review misclassified emails.
-- Add hard examples for weak categories.
-- Reevaluate after any model or dataset change.
+The classifier uses TF-IDF features with a LinearSVC model. Training and evaluation scripts are in the project root, including `train_final_model.py`, `evaluate_model.py`, and `compare_models.py`. Evaluation data may be synthetic or diagnostic and should not be treated as a guarantee of real-world accuracy.

@@ -226,6 +226,26 @@ button:disabled {
 
 /* MAIN WORKSPACE */
 
+.connection-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 10px 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.connection-banner > div {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .workspace {
   flex: 1;
   min-height: 0;
@@ -1310,6 +1330,23 @@ button:disabled {
   color: var(--muted);
   font-size: 11px;
   font-weight: 650;
+}
+
+.compose-ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.compose-ai-row input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.compose-ai-row .secondary-button {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .compose-fields input, .compose-fields textarea, .settings-row select {

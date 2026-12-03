@@ -1,10 +1,14 @@
 
 import os
+
+from pathlib import Path
+
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
 # Load environment variables
-load_dotenv()
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+load_dotenv(ENV_FILE)
 
 # Read database URL
 DATABASE_URL = os.getenv("DATABASE_URL")

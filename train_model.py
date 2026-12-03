@@ -99,12 +99,13 @@ for name, accuracy in sorted(
 best_name = max(results, key=results.get)
 best_model = models[best_name]
 
-Path("models").mkdir(exist_ok=True)
+MODELS_DIR = Path("backend") / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
-with open("models/email_classifier.pkl", "wb") as file:
+with open(MODELS_DIR / "email_classifier.pkl", "wb") as file:
     pickle.dump(best_model, file)
 
-with open("models/tfidf_vectorizer.pkl", "wb") as file:
+with open(MODELS_DIR / "tfidf_vectorizer.pkl", "wb") as file:
     pickle.dump(vectorizer, file)
 
 print("\nBest model saved:", best_name)

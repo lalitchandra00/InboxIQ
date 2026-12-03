@@ -1,6 +1,18 @@
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+
+export function getAuthUrl() {
+  return `${API_BASE_URL}/auth/google`;
+}
+
+export async function getAuthStatus() {
+  const response = await fetch(`${API_BASE_URL}/auth/status`);
+  if (!response.ok) {
+    throw new Error("Could not check Gmail connection");
+  }
+  return response.json();
+}
 
 // Fetch all emails
 export async function getEmails() {
@@ -83,4 +95,60 @@ export async function deleteEmail(emailId) {
   }
 
   return response.json();
+}
+
+async function postJson(path, payload) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    let detail = "";
+    try {
+      const data = await response.json();
+      detail = data.detail || "";
+    } catch {
+      detail = "";
+    }
+    throw new Error(detail || "Request failed");
+  }
+
+  return response.json();
+}
+
+// Chat with the AI assistant
+export async function assistantChat(message, emailId = null, history = []) {
+  return postJson("/assistant/chat", {
+    message,
+    email_id: emailId,
+    history,
+  });
+}
+
+// Summarize one email with AI
+export async function summarizeEmailById(emailId) {
+  return postJson(`/emails/${emailId}/summary`, {});
+}
+
+// Generate an AI email draft
+export async function generateEmailDraft(instruction, replyToId = null) {
+  return postJson("/assistant/draft", {
+    instruction,
+    reply_to_id: replyToId,
+  });
+}
+
+// Send an email through Gmail
+export async function sendEmailRequest(payload) {
+  return postJson("/emails/send", payload);
+}
+
+// Save an email as a Gmail draft
+export async function saveDraftRequest(payload) {
+  return postJson("/emails/draft", payload);
 }

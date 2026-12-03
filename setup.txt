@@ -1,0 +1,366 @@
+InboxIQ - Setup Guide
+=====================
+
+This zip already contains the project code, .env, credentials.json,
+token.json, the Python virtual environment (.venv), and the frontend
+node_modules. The goal is to get it running on your computer with as few
+steps as possible.
+IMPORTANT: Keep this zip private. It contains API keys, a database
+password, OAuth credentials, and possibly access to the sender's Gmail.
+
+
+------------------------------------------------------------
+WHAT IS ALREADY INCLUDED
+------------------------------------------------------------
+- Backend code: backend/main.py, backend/src/, backend/database/, backend/gmail_integration/
+- Frontend code: frontend/
+- Python packages: backend/.venv/
+- Frontend packages: frontend/node_modules/
+- Environment config: backend/.env
+- Google OAuth client: backend/credentials.json
+- Gmail login token: backend/token.json (may belong to the sender)
+
+You still need to install Python, Node.js, and PostgreSQL on your computer.
+
+
+------------------------------------------------------------
+STEP 0 - INSTALL PREREQUISITES
+------------------------------------------------------------
+Install these first:
+
+1. Python 3.12 or newer (3.14 was used to build this project)
+   https://www.python.org/downloads/
+   Tick "Add Python to PATH" during installation.
+
+2. Node.js 18 or newer (includes npm)
+   https://nodejs.org/
+
+3. PostgreSQL 15 or newer (17 was used to build this project)
+   https://www.postgresql.org/download/windows/
+   Remember the password you set for the "postgres" user.
+
+Check they are installed:
+
+   python --version
+   node --version
+   npm --version
+
+If PowerShell blocks scripts, run this once:
+
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+
+------------------------------------------------------------
+STEP 1 - EXTRACT THE ZIP
+------------------------------------------------------------
+Extract the zip to a folder, for example:
+
+   D:\InboxIQ
+
+Open PowerShell in the backend folder that contains main.py:
+
+   cd D:\InboxIQ\backend
+
+Always run the backend from this folder. The app looks for .env,
+credentials.json, and token.json in the backend folder.
+
+
+------------------------------------------------------------
+STEP 2 - CREATE THE POSTGRESQL DATABASE
+------------------------------------------------------------
+The included .env points to a local PostgreSQL database. The database
+itself is NOT in the zip, so you must create it.
+
+Open .env in a text editor and look at:
+
+   DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/email_classifier_db
+
+From that line, note:
+- username: postgres
+- password: the part after "postgres:" and before "@localhost"
+- database name: email_classifier_db (or whatever is after the last "/")
+
+Now create the database. Use the full PostgreSQL path if "psql" is not
+on your PATH (your version number may be different):
+
+   & "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -c "CREATE DATABASE email_classifier_db;"
+
+If psql is on your PATH:
+
+   psql -U postgres -c "CREATE DATABASE email_classifier_db;"
+
+If your PostgreSQL password is different from the password in .env, choose
+one of these:
+
+  A) Change your postgres password to match the password in .env (easiest).
+
+  B) Edit .env and put your own password in DATABASE_URL. If your password
+     contains special characters, URL-encode them:
+        @ -> %40
+        : -> %3A
+        / -> %2F
+        % -> %25
+     Example: p@ss:1 becomes p%40ss%3A1
+
+Create the tables (run from D:\InboxIQ\backend with the included venv):
+
+   .\.venv\Scripts\python.exe -m database.connection
+
+Expected output:
+
+   PostgreSQL connected successfully!
+   Database tables created successfully!
+
+If this fails, fix the database/username/password first. See the
+Troubleshooting section.
+
+
+------------------------------------------------------------
+STEP 3 - START THE BACKEND
+------------------------------------------------------------
+From D:\InboxIQ\backend, try the included virtual environment:
+
+   .\.venv\Scripts\Activate.ps1
+   uvicorn main:app --reload --port 8000
+
+If activation works but "uvicorn" is not found, use:
+
+   .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+
+Wait for:
+
+   Uvicorn running on http://127.0.0.1:8000
+
+Test in a browser:
+
+   http://localhost:8000/health
+
+It should return:
+
+   {"status":"healthy"}
+
+If the included .venv does not work on your computer, go to STEP 7 and
+recreate it. This is common when the zip is extracted to a different path
+or Python is installed in a different location.
+
+
+------------------------------------------------------------
+STEP 4 - START THE FRONTEND
+------------------------------------------------------------
+Open a SECOND PowerShell window. Keep the backend window running.
+
+   cd D:\InboxIQ\frontend
+   npm run dev
+
+Because node_modules is included, this should start without installing.
+Wait for:
+
+   Local: http://localhost:5173/
+
+Open:
+
+   http://localhost:5173
+
+If you get "vite is not recognized" or a package error, run:
+
+   npm install
+   npm run dev
+
+If the included node_modules fails completely, go to STEP 7.
+
+
+------------------------------------------------------------
+STEP 5 - GMAIL CONNECTION
+------------------------------------------------------------
+The zip may include token.json from the sender. That means the app may
+already be connected to the sender's Gmail account.
+
+Check:
+
+   http://localhost:8000/auth/status
+
+If it says "connected": true and shows the sender's email address, the app
+will read/send from that Gmail account.
+
+TO USE YOUR OWN GMAIL INSTEAD:
+
+1. Stop the backend.
+2. Delete token.json in D:\InboxIQ\backend.
+3. Start the backend again.
+4. Open http://localhost:5173.
+5. Click "Connect Gmail" (red banner or Settings), or open:
+      http://localhost:8000/auth/google
+6. Sign in with your Google account and allow the Gmail permissions:
+      - Read your email
+      - Send email
+      - Create drafts
+7. Complete Google's 2-step verification (this is Google's OTP, not an
+   InboxIQ login page).
+8. Google redirects back to:
+      http://localhost:5173/?gmail=connected
+
+If Google says "Access blocked" or "app not verified", the sender must add
+your Gmail address as a test user in the Google Cloud OAuth consent screen.
+Otherwise, use the sender's Gmail/token for the demo.
+
+Do not delete credentials.json. It is required for Google login.
+
+
+------------------------------------------------------------
+STEP 6 - GEMINI AI CONFIGURATION
+------------------------------------------------------------
+.env already contains:
+
+   GEMINI_API_KEY=...
+   GEMINI_MODEL=gemini-3.5-flash-lite
+
+If AI features fail because of quota, an invalid key, or a retired model:
+
+1. Get a free key from https://aistudio.google.com/app/apikey
+2. Put it in .env as GEMINI_API_KEY.
+3. If the model is unavailable (404/503), change GEMINI_MODEL to:
+      gemini-3.5-flash
+   or:
+      gemini-2.5-flash
+4. Restart the backend after changing .env.
+
+
+------------------------------------------------------------
+STEP 7 - IF THE INCLUDED .venv OR node_modules DOES NOT WORK
+------------------------------------------------------------
+This is the clean reinstall. It takes a few minutes but fixes most
+"wrong machine / wrong path" problems.
+
+Recreate the Python environment:
+
+   cd D:\InboxIQ\backend
+   Remove-Item -Recurse -Force .venv
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+
+Recreate the frontend packages:
+
+   cd D:\InboxIQ\frontend
+   Remove-Item -Recurse -Force node_modules
+   npm install
+
+Then start the backend and frontend again using STEP 3 and STEP 4.
+
+Your .env, credentials.json, and token.json are not affected by this.
+
+
+------------------------------------------------------------
+STEP 8 - TEST THE APP
+------------------------------------------------------------
+1. Open http://localhost:5173 and hard-refresh with Ctrl+Shift+R.
+2. If emails are not visible, click the Refresh icon.
+3. Select an email and click "Summarize with AI".
+4. Open Compose, write an instruction in the AI draft box, and generate.
+5. Review To / Subject / Body, then Send or Save Draft.
+6. Ask the assistant something like:
+      "Summarize my latest email"
+      "Send an email to you@example.com saying hello"
+
+Useful checks:
+
+   http://localhost:8000/health
+   http://localhost:8000/auth/status
+   http://localhost:8000/emails
+
+
+------------------------------------------------------------
+STEP 9 - TROUBLESHOOTING
+------------------------------------------------------------
+Blank/white page after Google login:
+- Make sure the backend is running on port 8000.
+- The app redirects to http://localhost:5173/?gmail=connected.
+- Hard-refresh with Ctrl+Shift+R, or clear site data for localhost:5173.
+- Try an Incognito window. The app has no OTP page of its own; the OTP is
+  Google's 2-step verification.
+
+"redirect_uri_mismatch" from Google:
+- In Google Cloud Console, add this exact authorized redirect URI:
+      http://localhost:8000/auth/google/callback
+
+"Access blocked" / "app not verified":
+- Add your Gmail as a test user in the OAuth consent screen (the sender may
+  need to do this), or use the included token/sender's Gmail.
+
+"Invalid grant" / "Token has been expired or revoked":
+- Delete token.json, restart the backend, and click Connect Gmail again.
+
+"insufficient authentication scopes" when sending:
+- Delete token.json, reconnect, and accept all Gmail permissions.
+
+Database connection failed:
+- PostgreSQL service must be running.
+- The database name must exist.
+- The password in .env must match your PostgreSQL password.
+- Special characters in the password must be URL-encoded.
+- Test with: .\.venv\Scripts\python.exe -m database.connection
+
+".venv\Scripts\python.exe not found" or Python errors:
+- The included venv was built on another computer. Recreate it with STEP 7.
+
+"vite is not recognized" or frontend package errors:
+- cd D:\InboxIQ\frontend
+- npm install
+- npm run dev
+
+Port 8000 or 5173 already in use:
+- Close the old terminal or stop the old process.
+- If you change the frontend port, also update FRONTEND_URL in .env.
+- If you change the backend port, update the API URL in
+  frontend/src/api.js or set VITE_API_BASE_URL.
+
+CORS error in the browser:
+- Run the frontend at http://localhost:5173 and backend at
+  http://localhost:8000.
+- Open the app with "localhost", not "127.0.0.1", so the login cookie and
+  OAuth callback work consistently.
+
+Gemini 404/503/model error:
+- Change GEMINI_MODEL in .env as shown in STEP 6 and restart the backend.
+
+Emails not syncing:
+- Check http://localhost:8000/auth/status shows connected: true.
+- Click Refresh in the app.
+- Check the backend terminal for errors.
+
+
+------------------------------------------------------------
+STEP 10 - SECURITY WARNINGS
+------------------------------------------------------------
+This zip contains secrets. Do not upload it to GitHub, Google Drive with
+public sharing, Discord, or any public place.
+
+- .env contains the Gemini API key and database password.
+- credentials.json contains the Google OAuth client secret.
+- token.json may contain a refresh token that grants access to the sender's
+  Gmail. Delete it and reconnect if you want your own account.
+- If the Gemini key was shared publicly, the sender should revoke it and
+  create a new one.
+- Only share this zip with someone you trust.
+
+
+------------------------------------------------------------
+STEP 11 - RUN IT AGAIN LATER (QUICK REFERENCE)
+------------------------------------------------------------
+Terminal 1 (backend):
+
+   cd D:\InboxIQ\backend
+   .\.venv\Scripts\Activate.ps1
+   uvicorn main:app --reload --port 8000
+
+Terminal 2 (frontend):
+
+   cd D:\InboxIQ\frontend
+   npm run dev
+
+Browser:
+
+   http://localhost:5173
+
+End of guide.

@@ -3,7 +3,14 @@ import { useEffect, useMemo, useState } from "react";
 import {
   getEmails,
   syncEmails,
-  deleteEmail
+  deleteEmail,
+  assistantChat,
+  summarizeEmailById,
+  generateEmailDraft,
+  sendEmailRequest,
+  saveDraftRequest,
+  getAuthUrl,
+  getAuthStatus,
 } from "./api";
 import {
   Search, Plus, Inbox, Send, FileText, Archive, Trash2, Star,
@@ -110,6 +117,7 @@ const readStored = (key, fallback) => {
 function formatEmail(email) {
   const sender = email.sender || "Unknown Sender";
   const body = email.body || "";
+  const direction = email.direction || "received";
 
   const initials = sender
     .split(/[ @.]+/)
@@ -120,8 +128,11 @@ function formatEmail(email) {
 
   return {
     id: email.id,
+    gmailMessageId: email.gmail_message_id,
     sender: sender,
     email: sender,
+    recipient: email.recipient || "",
+    direction: direction,
     subject: email.subject || "(No subject)",
     preview: body.replace(/\s+/g, " ").slice(0, 110),
     body: body,
@@ -130,9 +141,12 @@ function formatEmail(email) {
       : "",
     category: email.category || "Others",
 
-    // These fields aren't currently stored in your database.
     unread: false,
     starred: false,
+    archived: false,
+    trashed: false,
+    sent: direction === "sent",
+    draft: direction === "draft",
     color: "#64748b",
     initials: initials || "?",
     attachments: []
@@ -163,17 +177,60 @@ function App() {
   }]);
   const [chatLoading, setChatLoading] = useState(false);
   const [notice, setNotice] = useState("");
+  const [gmailStatus, setGmailStatus] = useState(null);
+  const [gmailAccount, setGmailAccount] = useState("");
 
   const [composeOpen, setComposeOpen] = useState(false);
   const [composeMode, setComposeMode] = useState("new");
+  const [composeReplyToId, setComposeReplyToId] = useState(null);
   const [editingDraftId, setEditingDraftId] = useState(null);
   const [recipient, setRecipient] = useState("");
   const [composeSubject, setComposeSubject] = useState("");
   const [composeBody, setComposeBody] = useState("");
   const [composeError, setComposeError] = useState("");
+  const [aiInstruction, setAiInstruction] = useState("");
+  const [aiDrafting, setAiDrafting] = useState(false);
 
   useEffect(() => {
     loadEmails();
+
+    getAuthStatus()
+      .then((status) => {
+        setGmailStatus(Boolean(status?.connected));
+        setGmailAccount(status?.email || "");
+      })
+      .catch(() => setGmailStatus(null));
+
+    const params = new URLSearchParams(window.location.search);
+    const gmail = params.get("gmail");
+
+    if (gmail === "connected") {
+      setNotice("Gmail connected. Syncing your inbox...");
+      (async () => {
+        try {
+          await syncEmails();
+          await loadEmails();
+          const status = await getAuthStatus();
+          setGmailStatus(Boolean(status?.connected));
+          setGmailAccount(status?.email || "");
+        } catch (error) {
+          setError(error.message);
+        }
+      })();
+    } else if (gmail === "error") {
+      setNotice(`Gmail connection failed: ${params.get("reason") || "unknown error"}`);
+    }
+
+    if (gmail) {
+      params.delete("gmail");
+      params.delete("reason");
+      const query = params.toString();
+      window.history.replaceState(
+        {},
+        "",
+        `${window.location.pathname}${query ? `?${query}` : ""}`
+      );
+    }
   }, []);
 
   async function loadEmails() {
@@ -185,7 +242,27 @@ function App() {
       const formattedEmails = data.map(formatEmail);
 
       setEmails(formattedEmails);
-      setSelectedEmail(formattedEmails[0] || null);
+      setSelectedEmail(previous => (
+        formattedEmails.find(item => item.id === previous?.id) ||
+        formattedEmails[0] ||
+        null
+      ));
+
+      const serverDrafts = formattedEmails
+        .filter(item => item.draft)
+        .map(item => ({
+          id: item.id,
+          server: true,
+          recipient: item.recipient,
+          subject: item.subject === "(No subject)" ? "" : item.subject,
+          body: item.body,
+          updatedAt: item.time,
+        }));
+
+      setDrafts(previous => [
+        ...serverDrafts,
+        ...previous.filter(item => !item.server),
+      ]);
     } catch (error) {
       console.error(error);
       setError(error.message);
@@ -193,6 +270,10 @@ function App() {
       setLoading(false);
     }
   }
+
+  const connectGmail = () => {
+    window.location.href = getAuthUrl();
+  };
 
   useEffect(() => {
     localStorage.setItem("inboxiq-emails", JSON.stringify(emails));
@@ -406,7 +487,13 @@ function App() {
   const openCompose = (mode = "new", draft = null) => {
     setComposeMode(mode);
     setComposeError("");
+    setAiInstruction("");
+    setAiDrafting(false);
     setEditingDraftId(draft?.id ?? null);
+    setComposeReplyToId(
+      draft ? (draft.server ? draft.id : null) :
+      mode === "reply" && selectedEmail ? selectedEmail.id : null
+    );
 
     if (draft) {
       setRecipient(draft.recipient || "");
@@ -441,9 +528,34 @@ function App() {
   const closeCompose = () => {
     setComposeOpen(false);
     setComposeError("");
+    setAiInstruction("");
+    setAiDrafting(false);
   };
 
-  const saveDraft = () => {
+  const saveDraft = async () => {
+    if (aiDrafting) return;
+
+    try {
+      await saveDraftRequest({
+        to: recipient.trim(),
+        subject: composeSubject.trim(),
+        body: composeBody,
+        reply_to_id: composeReplyToId,
+      });
+
+      setComposeOpen(false);
+      setEditingDraftId(null);
+      setRecipient("");
+      setComposeSubject("");
+      setComposeBody("");
+      setComposeReplyToId(null);
+      setNotice("Draft saved to Gmail.");
+      await loadEmails();
+      return;
+    } catch (error) {
+      console.error("Draft save failed:", error);
+    }
+
     const draft = {
       id: editingDraftId || Date.now(),
       recipient: recipient.trim(),
@@ -464,15 +576,51 @@ function App() {
     setRecipient("");
     setComposeSubject("");
     setComposeBody("");
-    setNotice("Draft saved in this browser.");
+    setComposeReplyToId(null);
+    setNotice("Gmail unavailable - draft saved in this browser.");
   };
 
-  const deleteDraft = (id) => {
+  const deleteDraft = async (id) => {
+    const target = drafts.find((draft) => draft.id === id);
+
+    if (target?.server) {
+      try {
+        await deleteEmail(id);
+        await loadEmails();
+        setNotice("Draft deleted.");
+      } catch (error) {
+        setNotice(`Could not delete draft: ${error.message}`);
+      }
+      return;
+    }
+
     setDrafts((previous) => previous.filter((draft) => draft.id !== id));
     setNotice("Draft deleted.");
   };
 
-  const handleComposeSend = (event) => {
+  const handleAiDraft = async () => {
+    const instruction = aiInstruction.trim();
+
+    if (!instruction || aiDrafting) return;
+
+    setAiDrafting(true);
+    setComposeError("");
+
+    try {
+      const draft = await generateEmailDraft(instruction, composeReplyToId);
+
+      if (draft.to) setRecipient(draft.to);
+      if (draft.subject) setComposeSubject(draft.subject);
+      if (draft.body) setComposeBody(draft.body);
+      setNotice("AI draft generated. Review before sending.");
+    } catch (error) {
+      setComposeError(error.message);
+    } finally {
+      setAiDrafting(false);
+    }
+  };
+
+  const handleComposeSend = async (event) => {
     event.preventDefault();
     const cleanRecipient = recipient.trim();
     const cleanSubject = composeSubject.trim();
@@ -488,75 +636,106 @@ function App() {
       return;
     }
 
-    const now = new Date();
-    const newEmail = {
-      id: Date.now(), sender: "You", email: "me@inboxiq.local",
-      recipient: cleanRecipient, subject: cleanSubject,
-      preview: cleanBody.length > 100 ? cleanBody.substring(0, 100) + "..." : cleanBody,
-      body: cleanBody, time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      date: now.toISOString(), category: "Others", unread: false, starred: false,
-      archived: false, trashed: false, sent: true, draft: false,
-      color: "#8B5CF6", initials: "Y", attachments: [],
-    };
+    setComposeError("");
+    setNotice("");
 
-    setEmails((previous) => [newEmail, ...previous]);
-    if (editingDraftId) deleteDraft(editingDraftId);
-    setSelectedEmail(newEmail);
-    setActiveNav("Sent");
-    setActiveCategory("All Mail");
-    setSelectedIds([]);
-    setMobileView("message");
+    try {
+      await sendEmailRequest({
+        to: cleanRecipient,
+        subject: cleanSubject,
+        body: cleanBody,
+        reply_to_id: composeReplyToId,
+      });
+    } catch (error) {
+      setComposeError(error.message);
+      return;
+    }
+
+    if (editingDraftId) await deleteDraft(editingDraftId);
+
     setComposeOpen(false);
     setEditingDraftId(null);
     setRecipient("");
     setComposeSubject("");
     setComposeBody("");
-    setComposeError("");
+    setComposeReplyToId(null);
+    setActiveNav("Sent");
+    setActiveCategory("All Mail");
+    setSelectedIds([]);
+    setMobileView("list");
     setNotice(
-      composeMode === "reply" ? "Reply added to Sent (demo only)." :
-      composeMode === "forward" ? "Forward added to Sent (demo only)." :
-      "Message added to Sent (demo only)."
+      composeMode === "reply" ? "Reply sent via Gmail." :
+      composeMode === "forward" ? "Forward sent via Gmail." :
+      "Message sent via Gmail."
     );
+
+    await loadEmails();
   };
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!chatInput.trim() || chatLoading) return;
+
     const userMessage = chatInput.trim();
+    const history = chatMessages
+      .slice(-8)
+      .map((message) => ({
+        role: message.sender === "ai" ? "assistant" : "user",
+        content: message.text,
+      }));
+
     setChatMessages((previous) => [...previous, { sender: "user", text: userMessage }]);
     setChatInput("");
     setChatLoading(true);
 
-    window.setTimeout(() => {
-      const lower = userMessage.toLowerCase();
-      let response = "I can help organize and understand your emails. This assistant currently uses demo responses.";
-      if (lower.includes("summarize") && selectedEmail) {
-        response = `Here's a quick summary of "${selectedEmail.subject}": ${selectedEmail.preview}`;
-      } else if (lower.includes("job")) {
-        const jobs = inboxEmails.filter((email) => email.category === "Job/Internship");
-        response = jobs.length
-          ? `You have ${jobs.length} job-related email(s): ${jobs.map((email) => email.sender + " - " + email.subject).join("; ")}`
-          : "You have no job-related emails in your inbox.";
-      } else if (lower.includes("unread")) {
-        response = `You currently have ${unreadCount} unread emails in your inbox.`;
-      } else if (lower.includes("important")) {
-        const important = inboxEmails.filter((email) => email.starred);
-        response = important.length
-          ? `Your starred emails: ${important.map((email) => email.subject).join("; ")}`
-          : "You have no starred emails.";
+    try {
+      const result = await assistantChat(
+        userMessage,
+        selectedEmail?.id ?? null,
+        history
+      );
+
+      setChatMessages((previous) => [
+        ...previous,
+        { sender: "ai", text: result.reply || "Done." },
+      ]);
+
+      if (result.refresh) {
+        await loadEmails();
       }
-      setChatMessages((previous) => [...previous, { sender: "ai", text: response }]);
+    } catch (error) {
+      setChatMessages((previous) => [
+        ...previous,
+        { sender: "ai", text: `Sorry, something went wrong: ${error.message}` },
+      ]);
+    } finally {
       setChatLoading(false);
-    }, 650);
+    }
   };
 
-  const summarizeEmail = () => {
-    if (!selectedEmail) return;
+  const summarizeEmail = async () => {
+    if (!selectedEmail || chatLoading) return;
+
+    setShowAssistant(true);
     setChatMessages((previous) => [
       ...previous,
       { sender: "user", text: `Summarize this email: ${selectedEmail.subject}` },
-      { sender: "ai", text: `Summary: ${selectedEmail.preview}\n\nCategory: ${selectedEmail.category}\nSender: ${selectedEmail.sender}` },
     ]);
-    setShowAssistant(true);
+    setChatLoading(true);
+
+    try {
+      const result = await summarizeEmailById(selectedEmail.id);
+      setChatMessages((previous) => [
+        ...previous,
+        { sender: "ai", text: result.summary },
+      ]);
+    } catch (error) {
+      setChatMessages((previous) => [
+        ...previous,
+        { sender: "ai", text: `Could not summarize this email: ${error.message}` },
+      ]);
+    } finally {
+      setChatLoading(false);
+    }
   };
 
   const composeTitle = composeMode === "reply" ? "Reply to Email" :
@@ -575,7 +754,7 @@ function App() {
   const notificationItems = [
     ...(unreadCount ? [`You have ${unreadCount} unread email(s).`] : []),
     ...(drafts.length ? [`You have ${drafts.length} saved draft(s).`] : []),
-    "InboxIQ is running in frontend demo mode.",
+    "Your AI assistant is ready to help.",
   ];
 
   return (
@@ -615,6 +794,20 @@ function App() {
           </div>
         </div>
       </header>
+
+      {(error || gmailStatus === false) && (
+        <div className="connection-banner">
+          <span>
+            {error
+              ? `Could not load emails: ${error}`
+              : "Gmail is not connected. Connect it to sync your inbox."}
+          </span>
+          <div>
+            <button className="secondary-button" onClick={connectGmail}>Connect Gmail</button>
+            <button className="secondary-button" onClick={() => { setError(""); loadEmails(); }}>Retry</button>
+          </div>
+        </div>
+      )}
 
       <div className={`workspace ${mobileView === "message" ? "mobile-message-view" : ""}`}>
         <aside className="sidebar">
@@ -850,11 +1043,16 @@ function App() {
         <div className="modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) closeCompose(); }}>
           <div className="compose-modal">
             <div className="compose-modal-header">
-              <div className="compose-modal-title"><div className="compose-modal-icon">{composeMode === "reply" ? <Reply size={18} /> : composeMode === "forward" ? <Forward size={18} /> : <Mail size={18} />}</div><div><h2>{composeTitle}</h2><p>Drafts are saved locally in this browser</p></div></div>
+              <div className="compose-modal-title"><div className="compose-modal-icon">{composeMode === "reply" ? <Reply size={18} /> : composeMode === "forward" ? <Forward size={18} /> : <Mail size={18} />}</div><div><h2>{composeTitle}</h2><p>Describe it below and let AI write the first draft</p></div></div>
               <button className="icon-button" onClick={closeCompose} title="Close"><X size={20} /></button>
             </div>
             <form onSubmit={handleComposeSend}>
               <div className="compose-fields">
+                <label htmlFor="compose-ai">AI draft</label>
+                <div className="compose-ai-row">
+                  <input id="compose-ai" type="text" placeholder="e.g. Politely accept the interview invite for Friday" value={aiInstruction} onChange={(event) => setAiInstruction(event.target.value)} />
+                  <button type="button" className="secondary-button" onClick={handleAiDraft} disabled={!aiInstruction.trim() || aiDrafting}><Sparkles size={15} /> {aiDrafting ? "Drafting..." : "Generate"}</button>
+                </div>
                 <label htmlFor="compose-recipient">To</label>
                 <input id="compose-recipient" type="email" placeholder="Enter recipient email address" value={recipient} onChange={(event) => setRecipient(event.target.value)} />
                 <label htmlFor="compose-subject">Subject</label>
@@ -864,11 +1062,11 @@ function App() {
                 {composeError && <p className="compose-error">{composeError}</p>}
               </div>
               <div className="compose-modal-footer">
-                <span>Frontend demo — no real email will be sent.</span>
+                <span>Emails are sent through your connected Gmail account.</span>
                 <div>
-                  <button type="button" className="secondary-button" onClick={saveDraft}><Save size={15} /> Save Draft</button>
+                  <button type="button" className="secondary-button" onClick={saveDraft} disabled={aiDrafting}><Save size={15} /> Save Draft</button>
                   <button type="button" className="secondary-button" onClick={closeCompose}>Cancel</button>
-                  <button type="submit" className="ai-action-button"><Send size={15} /> {composeMode === "reply" ? "Send Reply" : composeMode === "forward" ? "Forward" : "Send"}</button>
+                  <button type="submit" className="ai-action-button" disabled={aiDrafting}><Send size={15} /> {composeMode === "reply" ? "Send Reply" : composeMode === "forward" ? "Forward" : "Send"}</button>
                 </div>
               </div>
             </form>
@@ -880,11 +1078,12 @@ function App() {
         <div className="modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowSettings(false); }}>
           <div className="settings-modal">
             <div className="compose-modal-header"><div><h2>Settings</h2><p>Customize your InboxIQ experience</p></div><button className="icon-button" onClick={() => setShowSettings(false)}><X size={20} /></button></div>
+            <div className="settings-row"><div><strong>Gmail account</strong><small>{gmailStatus ? `Connected as ${gmailAccount}` : "Not connected"}</small></div><button className="secondary-button" onClick={connectGmail}>{gmailStatus ? "Reconnect" : "Connect Gmail"}</button></div>
             <div className="settings-row"><div><strong>Appearance</strong><small>Choose your preferred theme</small></div><button className="secondary-button" onClick={() => setDarkMode(!darkMode)}>{darkMode ? <Sun size={16} /> : <Moon size={16} />}{darkMode ? "Light mode" : "Dark mode"}</button></div>
             <div className="settings-row"><div><strong>Sort emails</strong><small>Choose which emails appear first</small></div><select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
             <div className="settings-row"><div><strong>Assistant panel</strong><small>Show or hide the AI assistant</small></div><button className="secondary-button" onClick={() => { setShowAssistant(!showAssistant); setShowSettings(false); }}>{showAssistant ? "Hide assistant" : "Show assistant"}</button></div>
-            <div className="settings-row"><div><strong>Local data</strong><small>Clear saved emails and drafts from this browser</small></div><button className="secondary-button danger-button" onClick={() => { if (window.confirm("Clear all locally saved emails and drafts?")) { setEmails(initialEmails); setDrafts([]); setSelectedEmail(initialEmails[0]); setSelectedIds([]); setNotice("Local demo data has been reset."); } }}><RotateCcw size={15} /> Reset demo data</button></div>
-            <p className="settings-note">Settings and demo data are stored in this browser only.</p>
+            <div className="settings-row"><div><strong>Local data</strong><small>Clear saved emails and drafts from this browser</small></div><button className="secondary-button danger-button" onClick={async () => { if (window.confirm("Clear locally saved drafts and reload emails?")) { setDrafts([]); localStorage.removeItem("inboxiq-drafts"); await loadEmails(); setSelectedIds([]); setNotice("Local data cleared and emails reloaded."); } }}><RotateCcw size={15} /> Reset local data</button></div>
+            <p className="settings-note">Settings and local drafts are stored in this browser.</p>
           </div>
         </div>
       )}
